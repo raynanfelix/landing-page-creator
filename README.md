@@ -20,6 +20,12 @@ Para lotes, informe a pasta de cada produto e peça uma saída independente por 
 
 Consulte [fluxo da skill](SKILL.md), [modelo de dados](assets/oferta.json), [montagem e comandos](references/montagem.md), [copy](references/venda.md) e [direção de arte](references/arte.md).
 
-A prévia pode conter exemplos de depoimentos identificados como fictícios. O modo final só exibe depoimentos autorizados. Sem relatos, usa demonstrações do produto. Verifique direitos, valores, condições e links antes da publicação.
+## Estrutura de venda
+
+Hero → produto por dentro → bloco opcional do nicho → quatro benefícios → cinco bônus → depoimentos em imagens → planos → garantia confirmada e FAQ.
+
+Leia [as quatro revisões de copy](references/psicologia.md). A pesquisa, a criação dos bônus e a geração das capas são tarefas do agente. O script monta o site com os dados e a mídia produzidos. Nenhum estilo de ilustração é obrigatório.
+
+A seção de depoimentos sempre fica entre bônus e planos. Insira capturas reais autorizadas conforme o [contrato de mídia](references/montagem.md). Sem elas, o carrossel mantém espaços ilustrativos identificados, inclusive no ZIP. A versão atual ignora frases fictícias e relatos antigos sem imagens. A prévia desativa os links de compra.
 
 A fonte Manrope acompanha sua [licença OFL](assets/base/OFL.txt).

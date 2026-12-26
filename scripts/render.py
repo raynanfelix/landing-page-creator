@@ -107,20 +107,6 @@ def build(src, out, preview):
         art = icon(b['icone']) if b['icone'] in ICONS else image(b['icone'], b['titulo'])
         cards += f'<article>{art}<h3>{e(b["titulo"])}</h3><p>{e(b["cena"])}</p></article>'
     html += section(d['identificacao'], '<div class="benefits">'+cards+'</div>', attrs='class="soft"')
-    reviews = [f'<blockquote>“{e(r["texto"])}”<cite>{e(r["autor"])}</cite></blockquote>'
-               for r in d['relatos'] if r.get('autorizado') is True]
-    title = 'O que dizem os clientes'
-    if not reviews:
-        if preview:
-            title = 'Depoimentos • Prévia fictícia'
-            reviews = [f'<blockquote><small>Exemplo fictício • Não publicar</small><p>{e(t)}</p></blockquote>'
-                       for t in d['demonstracoes']]
-            if not reviews:
-                reviews = [f'<blockquote>Espaço para relato autorizado {i}</blockquote>' for i in range(1,4)]
-        else:
-            title = 'Confira o material em uso'
-            reviews = [f'<figure>{image(a["arquivo"],a["alt"])}<figcaption>{e(a["alt"])}</figcaption></figure>' for a in d['amostras']]
-    html += section(title, rail(reviews, title, 'reviews'), attrs='class="dark proof"')
     tiles = ''
     for i,b in enumerate(bonus,1):
         ref = b['referencia']
@@ -134,6 +120,21 @@ def build(src, out, preview):
         tiles += f"""<article><small>Bônus {i:02d}</small>{image(b['arquivo'],b['nome'])}
 <h3>{e(b['nome'])}</h3><p>{e(b['uso'])}</p>{value}<b>{label}</b></article>"""
     html += section('Tudo que você vai receber', f'<p>{e(d["resumo"])}</p><div class="extras">{tiles}</div>'+cta('Quero o Completo com os 5 bônus','completo'), 'Plano Completo')
+    reviews = []
+    for row in d.get('relatos', []):
+        if row.get('autorizado') is not True or not row.get('arquivo'):
+            continue
+        check(row['arquivo'] not in files and row['arquivo'] != d['basico'],
+              'O depoimento precisa de imagem própria e distinta')
+        reviews.append(image(row['arquivo'], row['alt']))
+    if not reviews:
+        reviews = [
+            f'<div class="slot">{icon("fala")}<strong>Espaço ilustrativo {i:02d}</strong>'
+            '<p>Inserir aqui a imagem de um depoimento real autorizado.</p></div>'
+            for i in range(1, 4)
+        ]
+    html += section('Depoimentos', rail(reviews, 'Depoimentos em imagens', 'reviews'),
+                    attrs='id="depoimentos" class="dark proof"')
     diff = money(plans[0]['pix']-plans[1]['pix'])
     body = f'<p>Por mais {diff} no Pix, {e(d["ganho"])}</p><div class="plans">'
     urls = set()

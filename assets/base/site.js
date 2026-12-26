@@ -2,10 +2,9 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.track').forEach(track => {
   const items = [...track.children]
   if (items.length < 2) return
-  const reviews = track.classList.contains('reviews')
   const stride = () => items[1].offsetLeft - items[0].offsetLeft
   let running = false, visible = false, held = false, paused = false
-  let x = 0, last = 0, frame, timer
+  let x = 0, last = 0, frame
   function tick(now) {
     const cycle = stride() * items.length
     if (cycle) {
@@ -16,26 +15,18 @@ document.querySelectorAll('.track').forEach(track => {
     frame = requestAnimationFrame(tick)
   }
   function sync() {
-    clearInterval(timer)
     cancelAnimationFrame(frame)
     running = visible && !document.hidden && !motion.matches && !held && !paused
     track.classList.toggle('running', running)
     if (!running) return
-    if (reviews) {
-      timer = setInterval(() => {
-        const next = (Math.round(track.scrollLeft / stride()) + 1) % items.length
-        track.scrollTo({left:next * stride(), behavior:'smooth'})
-      }, 4500)
-    } else {
-      last = performance.now()
-      x = track.scrollLeft
-      frame = requestAnimationFrame(tick)
-    }
+    last = performance.now()
+    x = track.scrollLeft
+    frame = requestAnimationFrame(tick)
   }
   function configure() {
     track.querySelectorAll('[data-copy]').forEach(el => el.remove())
-    if (!reviews && !motion.matches) {
-      for (const item of items) {
+    if (!motion.matches) {
+      for (const item of (items.length === 2 ? [...items, ...items] : items)) {
         const copy = item.cloneNode(true)
         copy.dataset.copy = ''
         copy.setAttribute('aria-hidden','true')
