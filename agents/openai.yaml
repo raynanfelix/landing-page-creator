@@ -1,0 +1,4 @@
+interface:
+  display_name: "Landing Page Creator"
+  short_description: "Páginas de vendas visuais com oferta e copy direta"
+  default_prompt: "Use $landing-page-creator para criar uma página de vendas ilustrada para meu produto, com amostras, benefícios, depoimentos, bônus e planos."

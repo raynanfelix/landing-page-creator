@@ -1,0 +1,173 @@
+{
+  "produto": "",
+  "tema": {
+    "tinta": "#172c36",
+    "apoio": "#194554",
+    "papel": "#fffaf0",
+    "suave": "#faedda",
+    "destaque": "#ffcf59"
+  },
+  "hero": {
+    "publico": "",
+    "inicio": "",
+    "destaque": "",
+    "sub": "",
+    "legenda": "",
+    "cta": "",
+    "condicao": "",
+    "ver": "Ver por dentro"
+  },
+  "principal": "principal.webp",
+  "basico": "basico.webp",
+  "amostras": [
+    {
+      "arquivo": "uso1.webp",
+      "alt": ""
+    },
+    {
+      "arquivo": "uso2.webp",
+      "alt": ""
+    },
+    {
+      "arquivo": "uso3.webp",
+      "alt": ""
+    }
+  ],
+  "extra": null,
+  "identificacao": "Este material é ideal para você que deseja…",
+  "beneficios": [
+    {
+      "icone": "alvo",
+      "titulo": "",
+      "cena": ""
+    },
+    {
+      "icone": "tempo",
+      "titulo": "",
+      "cena": ""
+    },
+    {
+      "icone": "check",
+      "titulo": "",
+      "cena": ""
+    },
+    {
+      "icone": "livro",
+      "titulo": "",
+      "cena": ""
+    }
+  ],
+  "relatos": [],
+  "demonstracoes": [],
+  "resumo": "",
+  "bonus": [
+    {
+      "arquivo": "bonus1.webp",
+      "nome": "",
+      "uso": "",
+      "centavos": 0,
+      "referencia": "nenhuma",
+      "fonte": "",
+      "gratis": false
+    },
+    {
+      "arquivo": "bonus2.webp",
+      "nome": "",
+      "uso": "",
+      "centavos": 0,
+      "referencia": "nenhuma",
+      "fonte": "",
+      "gratis": false
+    },
+    {
+      "arquivo": "bonus3.webp",
+      "nome": "",
+      "uso": "",
+      "centavos": 0,
+      "referencia": "nenhuma",
+      "fonte": "",
+      "gratis": false
+    },
+    {
+      "arquivo": "bonus4.webp",
+      "nome": "",
+      "uso": "",
+      "centavos": 0,
+      "referencia": "nenhuma",
+      "fonte": "",
+      "gratis": false
+    },
+    {
+      "arquivo": "bonus5.webp",
+      "nome": "",
+      "uso": "",
+      "centavos": 0,
+      "referencia": "nenhuma",
+      "fonte": "",
+      "gratis": false
+    }
+  ],
+  "planos": [
+    {
+      "nome": "Completo",
+      "escopo": "",
+      "pix": 0,
+      "parcelas": 0,
+      "cartao": 0,
+      "simulacao": false,
+      "cta": "",
+      "url": ""
+    },
+    {
+      "nome": "Básico",
+      "escopo": "",
+      "pix": 0,
+      "parcelas": 0,
+      "cartao": 0,
+      "simulacao": false,
+      "cta": "",
+      "url": ""
+    }
+  ],
+  "comparacao": [
+    {
+      "item": "",
+      "completo": true,
+      "basico": true
+    },
+    {
+      "item": "",
+      "completo": true,
+      "basico": true
+    },
+    {
+      "item": "",
+      "completo": true,
+      "basico": true
+    }
+  ],
+  "ganho": "",
+  "garantia": null,
+  "faq": [
+    {
+      "pergunta": "O que está incluído?",
+      "resposta": ""
+    },
+    {
+      "pergunta": "Para quem é indicado?",
+      "resposta": ""
+    },
+    {
+      "pergunta": "Como recebo e acesso?",
+      "resposta": ""
+    },
+    {
+      "pergunta": "Como funciona o pagamento?",
+      "resposta": ""
+    },
+    {
+      "pergunta": "Como pedir suporte ou reembolso?",
+      "resposta": ""
+    }
+  ]
+}
