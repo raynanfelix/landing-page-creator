@@ -26,6 +26,8 @@ Hero → produto por dentro → bloco opcional do nicho → quatro benefícios �
 
 Leia [as quatro revisões de copy](references/psicologia.md). A pesquisa, a criação dos bônus e a geração das capas são tarefas do agente. O script monta o site com os dados e a mídia produzidos. Nenhum estilo de ilustração é obrigatório.
 
-A seção de depoimentos sempre fica entre bônus e planos. Insira capturas reais autorizadas conforme o [contrato de mídia](references/montagem.md). Sem elas, o carrossel mantém espaços ilustrativos identificados, inclusive no ZIP. A versão atual ignora frases fictícias e relatos antigos sem imagens. A prévia desativa os links de compra.
+Exiba somente capturas reais autorizadas entre bônus e planos, sem cortes e com 12 px entre as imagens. Sem capturas, omita a seção e registre a pendência em privado. Nunca simule relatos.
 
 A fonte Manrope acompanha sua [licença OFL](assets/base/OFL.txt).
+
+**Entrega limpa.** Na prévia local, no site, no ZIP e nos materiais entregáveis, nunca exiba avisos de prévia, venda desativada, mensagens de configuração, espaços de exemplo ou instruções internas. Mantenha CTAs sem ação quando a compra estiver desativada. Registre pendências apenas fora da entrega pública. Confira o texto renderizado e os cliques antes de entregar. Nos bônus gratuitos, use preço avulso confirmado em vermelho riscado ao lado de GRÁTIS em verde. Sem preço confirmado, use apenas GRÁTIS.

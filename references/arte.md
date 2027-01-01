@@ -9,4 +9,6 @@ Registre fora do site um inventário com nome local, função, título exato, pr
 5. Se faltar ferramenta de imagem, use os arquivos reais disponíveis, faça composição local ou solicite o recurso faltante. Não apresente espaços vazios como finalizados. Otimize tamanhos e confira manualmente em telas estreitas. Não coloque originais pagos, arquivos de clientes ou dados privados na mídia pública.
 
 
-6. Depoimentos exigem capturas reais autorizadas. Nunca as gere com IA. Exiba a imagem inteira sem distorcer ou recortar seu sentido. Se não houver arquivos, preserve o carrossel ilustrativo de espaços vazios. Ele é a única exceção à entrega de artes finalizadas.
+Exiba somente capturas reais autorizadas entre bônus e planos, sem cortes e com 12 px entre as imagens. Sem capturas, omita a seção e registre a pendência em privado. Nunca simule relatos.
+
+**Entrega limpa.** Na prévia local, no site, no ZIP e nos materiais entregáveis, nunca exiba avisos de prévia, venda desativada, mensagens de configuração, espaços de exemplo ou instruções internas. Mantenha CTAs sem ação quando a compra estiver desativada. Registre pendências apenas fora da entrega pública. Confira o texto renderizado e os cliques antes de entregar. Nos bônus gratuitos, use preço avulso confirmado em vermelho riscado ao lado de GRÁTIS em verde. Sem preço confirmado, use apenas GRÁTIS.

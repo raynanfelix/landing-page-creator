@@ -67,7 +67,7 @@
       "centavos": 0,
       "referencia": "nenhuma",
       "fonte": "",
-      "gratis": false
+      "gratis": true
     },
     {
       "arquivo": "bonus2.webp",
@@ -76,7 +76,7 @@
       "centavos": 0,
       "referencia": "nenhuma",
       "fonte": "",
-      "gratis": false
+      "gratis": true
     },
     {
       "arquivo": "bonus3.webp",
@@ -85,7 +85,7 @@
       "centavos": 0,
       "referencia": "nenhuma",
       "fonte": "",
-      "gratis": false
+      "gratis": true
     },
     {
       "arquivo": "bonus4.webp",
@@ -94,7 +94,7 @@
       "centavos": 0,
       "referencia": "nenhuma",
       "fonte": "",
-      "gratis": false
+      "gratis": true
     },
     {
       "arquivo": "bonus5.webp",
@@ -103,7 +103,7 @@
       "centavos": 0,
       "referencia": "nenhuma",
       "fonte": "",
-      "gratis": false
+      "gratis": true
     }
   ],
   "planos": [

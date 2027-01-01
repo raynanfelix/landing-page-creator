@@ -2,11 +2,11 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.track').forEach(track => {
   const items = [...track.children]
   if (items.length < 2) return
-  const stride = () => items[1].offsetLeft - items[0].offsetLeft
   let running = false, visible = false, held = false, paused = false
   let x = 0, last = 0, frame
   function tick(now) {
-    const cycle = stride() * items.length
+    const copy = track.querySelector('[data-copy]')
+    const cycle = copy ? copy.offsetLeft - items[0].offsetLeft : 0
     if (cycle) {
       x = (x + Math.min(50, now - last) * .075) % cycle
       track.scrollLeft = x
@@ -26,7 +26,7 @@ document.querySelectorAll('.track').forEach(track => {
   function configure() {
     track.querySelectorAll('[data-copy]').forEach(el => el.remove())
     if (!motion.matches) {
-      for (const item of (items.length === 2 ? [...items, ...items] : items)) {
+      for (const item of Array.from({length: Math.max(1, Math.ceil(6/items.length))}, () => items).flat()) {
         const copy = item.cloneNode(true)
         copy.dataset.copy = ''
         copy.setAttribute('aria-hidden','true')
@@ -46,7 +46,13 @@ document.querySelectorAll('.track').forEach(track => {
     e.preventDefault()
     paused = e.key === ' ' ? !paused : true
     sync()
-    if (e.key !== ' ') track.scrollLeft += stride() * (e.key === 'ArrowRight' ? 1 : -1)
+    if (e.key !== ' ') {
+      const positions = Array.from(track.children, el => el.offsetLeft - items[0].offsetLeft)
+      const right = e.key === 'ArrowRight'
+      const next = (right ? positions : positions.reverse()).find(pos =>
+        right ? pos > track.scrollLeft + 1 : pos < track.scrollLeft - 1)
+      track.scrollLeft = next ?? (right ? track.scrollWidth : 0)
+    }
   })
   track.setAttribute('aria-description','Espaço pausa ou retoma. Use as setas para navegar.')
   track.addEventListener('blur', () => {paused = false; sync()})

@@ -114,11 +114,14 @@ def build(src, out, preview):
         value = ''
         if ref != 'nenhuma':
             check(b['fonte'].strip(), 'Documente a referência de valor')
+            check(type(b['centavos']) is int and b['centavos'] > 0, 'Informe valor positivo em centavos')
             price = money(b['centavos'])
             value = f'<del>{price}</del>' if ref == 'avulso' else f'<span>Valor estimado {price}</span>'
-        label = 'GRÁTIS no Completo' if b['gratis'] is True else 'Incluído no Completo'
+        label = '<b>GRÁTIS</b>' if b['gratis'] is True else ''
+        if not label and ref == 'avulso':
+            value = f'<span>Avulso {price}</span>'
         tiles += f"""<article><small>Bônus {i:02d}</small>{image(b['arquivo'],b['nome'])}
-<h3>{e(b['nome'])}</h3><p>{e(b['uso'])}</p>{value}<b>{label}</b></article>"""
+<h3>{e(b['nome'])}</h3><p>{e(b['uso'])}</p><div class="bonus-price">{value}{label}</div></article>"""
     html += section('Tudo que você vai receber', f'<p>{e(d["resumo"])}</p><div class="extras">{tiles}</div>'+cta('Quero o Completo com os 5 bônus','completo'), 'Plano Completo')
     reviews = []
     for row in d.get('relatos', []):
@@ -126,14 +129,9 @@ def build(src, out, preview):
             continue
         check(row['arquivo'] not in files and row['arquivo'] != d['basico'],
               'O depoimento precisa de imagem própria e distinta')
-        reviews.append(image(row['arquivo'], row['alt']))
-    if not reviews:
-        reviews = [
-            f'<div class="slot">{icon("fala")}<strong>Espaço ilustrativo {i:02d}</strong>'
-            '<p>Inserir aqui a imagem de um depoimento real autorizado.</p></div>'
-            for i in range(1, 4)
-        ]
-    html += section('Depoimentos', rail(reviews, 'Depoimentos em imagens', 'reviews'),
+        reviews.append(image(row['arquivo'], row['alt'], True))
+    if reviews:
+        html += section('Depoimentos', rail(reviews, 'Depoimentos em imagens', 'reviews'),
                     attrs='id="depoimentos" class="dark proof"')
     diff = money(plans[0]['pix']-plans[1]['pix'])
     body = f'<p>Por mais {diff} no Pix, {e(d["ganho"])}</p><div class="plans">'
@@ -159,7 +157,7 @@ def build(src, out, preview):
             label = 'Incluído' if ok else 'Não incluído'
             listing += f'<li class="{key if ok else "no"}">{mark}<span><span class="sr">{label} </span>{e(name)}</span></li>'
         url = p['url']
-        action = '<p>Vendas ainda não abertas</p>'
+        action = f'<button type="button" disabled>{e(p["cta"])}</button>'
         if url:
             u = urlsplit(url)
             check(u.scheme == 'https' and u.hostname and not u.username and url not in urls, 'Confira os links HTTPS distintos')
@@ -167,8 +165,6 @@ def build(src, out, preview):
             check(preview or not p['simulacao'], 'Confirme o cartão antes de ativar o checkout')
             if not preview:
                 action = f'<a class="cta" href="{e(url)}">{e(p["cta"])} →</a>'
-        if preview:
-            action = f'<button disabled>{e(p["cta"])}</button><p>Prévia • Compra desativada</p>'
         body += f"""<article id="{key}" class="plan {'dark' if not i else ''}"><small>{e(p['escopo'])}</small>
 <h3>{e(p['nome'])}</h3>{pack}<div class="price">{money(p['pix'])} no Pix</div>
 <div class="pay">{pay}</div><ul>{listing}</ul>{action}</article>"""
